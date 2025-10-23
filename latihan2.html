@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Registrasi dengan Nilai</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Form Registrasi</h2>
+    <input type="text" id="namaDepan" placeholder="Nama Depan">
+    <input type="text" id="namaBelakang" placeholder="Nama Belakang">
+    <input type="number" id="nilaiAngka" placeholder="Nilai Angka (0-100)" min="0" max="100">
+    <button onclick="tampilkanData()">Kirim</button>
+  </div>
+
+  <script>
+    function tampilkanData() {
+      const depan = document.getElementById('namaDepan').value.trim();
+      const belakang = document.getElementById('namaBelakang').value.trim();
+      const nilai = parseFloat(document.getElementById('nilaiAngka').value);
+
+      // Cek apakah nilai valid
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        console.log("Nilai angka harus di antara 0 - 100");
+        return;
+      }
+
+      let huruf = "";
+      if (nilai >= 90) huruf = "A";
+      else if (nilai >= 80) huruf = "B";
+      else if (nilai >= 70) huruf = "C";
+      else if (nilai >= 60) huruf = "D";
+      else huruf = "E";
+
+      console.log(`Nama Lengkap : ${depan} ${belakang}`);
+      console.log(`Nilai Angka  : ${nilai}`);
+      console.log(`Nilai Huruf  : ${huruf}`);
+    }
+  </script>
+
+</body>
+</html>
+
